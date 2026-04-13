@@ -1,0 +1,33 @@
+===================================================
+ INSTRUCCIONES PARA EL VIDEO DE 8 MINUTOS - DOCKER
+===================================================
+
+1. PREPARACIÓN Y CONSTRUCCIÓN (BUILD)
+--------------------------------------
+(c:\...\Entrega).
+
+
+docker build -t mi-microservicio-ligero -f docker_entregable/Dockerfile .
+
+2. DEMOSTRACIÓN DEL TAMAÑO GLOBAL (EL RETO)
+--------------------------------------
+
+docker images mi-microservicio-ligero
+
+2.5 DEMOSTRAR EL TAMAÑO INDIVIDUAL DE ALPINE (EL DEBATE)
+--------------------------------------
+docker pull alpine:3.19
+docker images alpine:3.19
+
+3. EJECUCIÓN (RUN) Y PRUEBA
+--------------------------------------
+docker run -d -p 8080:8080 --name mi-api-final mi-microservicio-ligero
+
+4. VERIFICACIÓN DE LOGS (CLAVE PARA MOSTRAR QUE FUNCIONA)
+--------------------------------------
+docker logs mi-api-final
+
+5. DETENER Y LIMPIAR
+--------------------------------------
+
+docker rm -f mi-api-final
